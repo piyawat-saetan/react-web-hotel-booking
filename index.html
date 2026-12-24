@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laem Tawan: pool villas on a forested cape</title>
+<meta name="description" content="Twenty pool villas, a forest spa and a rooftop pool on a cape in southern Thailand. A fictional hotel, toured in one unbroken three.js shot.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1220'/%3E%3Ccircle cx='16' cy='18' r='8' fill='%23ff8a4a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/src/site.css">
+</head>
+<body>
+<a class="skip" href="#hotel">Skip the tour</a>
+<header>
+  <a class="name" href="#top">Laem Tawan</a>
+  <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="#villas">Villas</a><a href="#dining">Dining</a><a href="#spa">Spa</a><a href="#day">Things to do</a><a href="#events">Events</a><a href="#arrive">Getting here</a></nav>
+  <a class="book" href="#stay">Check dates</a>
+</header>
+<main id="top">
+  <section id="flight" aria-label="Tour of the hotel">
+    <div class="pin">
+      <canvas id="gl" role="img" aria-label="One continuous flight through the hotel: in from the sea, over a villa pool, through the bedroom, past the forest spa, onto the rooftop pool at sunset, out over the boats, and back to the lit cape at night"></canvas>
+      <div id="load"><i></i></div>
+      <div class="cap" id="c-hero"><h1>Sunrise at the villa. Sunset on the roof.</h1><div><p>Twenty pool villas on a forested cape in southern Thailand, with the sea on both sides.</p><button id="play" type="button">Take the tour</button><span>or scroll to walk in yourself</span></div></div>
+      <div class="cap low" id="c-pool"><h2>The Cape Villa</h2><p>A 12-metre pool that runs up to the bedroom. Nobody else uses it.</p><a href="#villas">See all four villas</a></div>
+      <div class="cap low" id="c-room"><h2>Breakfast comes to you</h2><p>Laid out by the pool at the hour you choose. It is included with every villa.</p><a href="#dining">All the places to eat</a></div>
+      <div class="cap low" id="c-spa"><h2>The forest spa</h2><p>Two beds under one roof, on the path between your villa and the rooftop.</p><a href="#spa">Treatments and prices</a></div>
+      <div class="cap low" id="c-dive"><h2>The rooftop pool</h2><p>Faces due west. The bar opens at 17:00, an hour before the sun goes down.</p><a href="#dining">Dinner and drinks</a></div>
+      <div class="cap low" id="c-boat"><h2>Out by longtail</h2><p>Our boats leave at sunrise and come home by lamplight.</p><a href="#day">Boat trips</a></div>
+      <div class="cap end" id="c-end"><h2>Pick your hour.</h2>
+        <label for="sun">See the hotel at any time of day</label><input id="sun" type="range" min="5.75" max="19.7" step="0.01" value="19.6"><p>Drag the picture to look around.</p><a class="go" href="#stay">Check dates</a></div>
+      <nav id="strip" aria-label="Tour stops">
+        <svg id="plan" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path id="plan-all"/><path id="plan-done"/></svg><i id="dot"></i>
+        <ol></ol>
+      </nav>
+      <p id="clock" aria-hidden="true"><b>05:54</b></p>
+      <button id="rig" type="button">Hide the drone</button>
+    </div>
+  </section>
+  <section id="stills" hidden></section>
+  <div id="hotel">
+    <section id="intro">
+      <h2>You wake to the sun coming out of the sea, and eat dinner watching it go back in.</h2>
+      <p>A short causeway joins the cape to the mainland. It is narrow enough to walk across in ten minutes. Villas sit along both shores and in the trees between them. The spa is on the path, and the rooftop is at the top.</p>
+    </section>
+    <section id="villas">
+      <h2>Four kinds of villa, all with a pool</h2>
+      <div class="villa">
+        <figure><img id="v-img" src="./photos/cape.webp" width="1600" height="1000" alt=""></figure>
+        <div class="pick">
+          <div id="v-list" role="group" aria-label="Villa type"></div>
+          <div id="v-text" aria-live="polite"></div>
+        </div>
+        <figure class="map"><svg id="map" viewBox="-158 -122 306 240" role="img" aria-label="Map of the cape. Sunrise villas on the east shore, forest villas in the middle, sunset villas on the west shore."></svg></figure>
+      </div>
+      <div class="every"><h3>In every villa</h3><ul><li>Private pool, cleaned each morning</li><li>Breakfast</li><li>Minibar and coffee, refilled daily</li><li>Airport car both ways</li><li>Outdoor shower and bath</li><li>Fast wifi</li><li>Kayaks, snorkels and yoga mats</li><li>A buggy to any door, day and night</li></ul></div>
+    </section>
+    <section id="dining">
+      <h2>Three places to eat, one of them your own terrace</h2>
+      <div class="tables">
+        <article><img src="./photos/table.webp" width="1600" height="1000" loading="lazy" alt="Dinner tables with small lamps beside the rooftop pool at dusk"><h3>The Rooftop</h3><p>Southern Thai cooking and whatever the morning boats bring in. Six tables, so book when you arrive.</p><p class="when">Lunch 12:00 to 15:00, dinner 18:30 to 22:00</p></article>
+        <article><img src="./photos/bar.webp" width="1600" height="1000" loading="lazy" alt="A timber bar with hanging lamps next to the pool"><h3>The Rooftop Bar</h3><p>Lemongrass gin, cold beer and small plates. Come before six for a stool facing the sun.</p><p class="when">17:00 to midnight</p></article>
+        <article><img src="./photos/bed.webp" width="1600" height="1000" loading="lazy" alt="A bedroom open to its terrace and pool"><h3>In your villa</h3><p>Breakfast is laid out by the pool at the hour you choose. For dinner, a chef can cook on your terrace.</p><p class="when">Breakfast 06:30 to 11:00, kitchen open all night</p></article>
+      </div>
+    </section>
+    <section id="spa">
+      <img src="./photos/spa.webp" width="1600" height="1000" loading="lazy" alt="An open timber pavilion with two treatment beds in the forest">
+      <div><h2>The forest spa</h2>
+        <p>An open pavilion halfway up the hill, with two beds so you can go together. Open 10:00 to 20:00.</p>
+        <table><caption>Treatments</caption><tbody>
+          <tr><th scope="row">Thai massage</th><td>60 min</td><td>฿2,800</td></tr>
+          <tr><th scope="row">Warm oil massage</th><td>90 min</td><td>฿3,900</td></tr>
+          <tr><th scope="row">Herbal compress</th><td>90 min</td><td>฿4,200</td></tr>
+          <tr><th scope="row">Coconut scrub and bath</th><td>75 min</td><td>฿3,400</td></tr>
+          <tr><th scope="row">Forest ritual for two</th><td>150 min</td><td>฿11,500</td></tr>
+        </tbody></table></div>
+    </section>
+    <section id="day">
+      <div class="shots" id="d-shots"></div>
+      <div class="hours"><h2>Things to do, by the hour</h2><ol id="d-list"></ol></div>
+    </section>
+    <section id="events">
+      <div><h2>Weddings and gatherings</h2><p>Take the rooftop for an evening, for up to 60 guests, or all twenty villas for a weekend. One planner looks after the food, the music, the boats and the rooms.</p></div>
+      <img src="./photos/night.webp" width="1600" height="1000" loading="lazy" alt="The cape after dark, with the rooftop pool and villas lit">
+    </section>
+    <section id="arrive">
+      <h2>Getting here</h2>
+      <div><p class="big">Fifty minutes by car from the airport, over the causeway. Tell us your flight and a driver will be waiting.</p>
+      <dl>
+        <div><dt>Check in</dt><dd>From 15:00. Come earlier and use the rooftop while your villa is made ready.</dd></div>
+        <div><dt>Check out</dt><dd>Until 12:00</dd></div>
+        <div><dt>Getting around</dt><dd>A buggy to any door, day and night. The forest path has steps.</dd></div>
+        <div><dt>Children</dt><dd>Welcome in every villa. The rooftop is for adults after 17:00.</dd></div>
+      </dl></div>
+    </section>
+    <section id="stay">
+      <h2>When would you like to come?</h2>
+      <form id="form">
+        <p><label for="f-in">Arrive</label><input id="f-in" type="date" required></p>
+        <p><label for="f-out">Leave</label><input id="f-out" type="date" required></p>
+        <p><label for="f-villa">Villa</label><select id="f-villa"></select></p>
+        <p><label for="f-who">Guests</label><select id="f-who"><option>1 guest</option><option selected>2 guests</option><option>2 guests and a child</option></select></p>
+        <button type="submit">Check dates</button>
+      </form>
+      <p id="f-out-text" role="status"></p>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Laem Tawan is a design concept. The hotel, its rates and its services are fictional, and it is not affiliated with any real hotel.</p>
+  <p>Every picture here is drawn by code in the same three.js scene as the tour. <button id="drone" type="button">Watch the tour with the drone in view</button> or <a href="https://github.com/piyawat-saetan/react-web-hotel-booking">read the source</a>.</p>
+</footer>
+<script type="module" src="/src/site.js"></script>
+</body>
+</html>
