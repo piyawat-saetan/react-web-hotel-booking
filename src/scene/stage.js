@@ -84,5 +84,5 @@ export async function stage(canvas, onStep = () => {}) {
   await step(); await renderer.compileAsync(scene, cam);
   for (const p of [.2, .33, .5, .68, .74, .9, 0]) { draw({ p }); await rest(); } // upload everything before the first scroll
   canvas.addEventListener('webglcontextrestored', () => { heldHour = -1; });
-  return { draw, resize, renderer, pace };
+  return { draw, resize, renderer, pace, dispose: () => { fx.dispose(); renderer.dispose(); } };
 }

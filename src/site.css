@@ -24,7 +24,7 @@ header .book{background:var(--paper);color:var(--ink);font-weight:600;padding:0 
 #load i{width:min(280px,50vw);height:2px;background:linear-gradient(var(--sun),var(--sun)) 0/var(--v,0%) 100% no-repeat #ffffff2e}
 .ready #load{opacity:0;pointer-events:none}
 .cap{position:absolute;left:var(--x);right:var(--x);bottom:132px;z-index:2;opacity:0;visibility:hidden;pointer-events:none}
-.cap.on{pointer-events:auto}.cap :is(h2,p,a:not(.go),label,span){text-shadow:0 0 22px #0b1220a6,0 1px 3px #0b122066}
+.cap :is(h2,p,a:not(.go),label,span){text-shadow:0 0 22px #0b1220a6,0 1px 3px #0b122066}
 #c-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
 h1{font-size:min(8.6vw,17.5vh);line-height:.9;letter-spacing:-.045em;font-weight:500;margin-left:-.03em;max-width:9.5ch}
 #c-hero div{max-width:300px;flex:none}#c-hero p{margin-bottom:18px}#c-hero span{display:block;margin-top:10px;font-size:15px;color:#dbe2ec}

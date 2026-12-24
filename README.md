@@ -6,7 +6,7 @@ A website for a fictional pool villa hotel. It opens with a tour in one unbroken
 
 [![A flight over the sea, across a pool, through a bedroom, up a forest path, through a round gate, past a diver at sunset and back to the cape at night](docs/demo.webp)](https://piyawat-saetan.github.io/react-web-hotel-booking/)
 
-Built with [three.js](https://threejs.org), plain JavaScript, CSS `position: sticky` and [Vite](https://vite.dev). The sea, trees, buildings, diver and textures are all generated in the browser: no photos, no 3D models, no animation library.
+Built with [React](https://react.dev), [three.js](https://threejs.org), CSS `position: sticky` and [Vite](https://vite.dev). The sea, trees, buildings, diver and textures are all generated in the browser: no photos, no 3D models, no animation library.
 
 ## The idea
 
@@ -26,17 +26,22 @@ One-take drone films of hotels share a rhythm. They rush between rooms, change p
 
 ## How it works
 
+React owns the page: the words, the villa picker, the map, the date form and the tour controls. The 3D scene changes 60 times a second, so it runs outside React and only reports things that rarely change, such as the current stop.
+
 | Part | What it does | Where |
 |---|---|---|
-| Flight plan | Camera keys, the speed ramp, the clock, lens width and the dive's own clock. All are functions of the scroll position. | [`src/take.js`](src/take.js) |
-| Light | One table of colours by hour, and one sky function shared by the dome, the sea and the pools. | [`src/light.js`](src/light.js) |
-| Land | One height function read by the mesh, the trees, the shoreline and the shallow water. | [`src/land.js`](src/land.js) |
-| Water | Fresnel reflection of the sky, depth colour, foam, refracted pool tiles, and the ripple from the dive. | [`src/water.js`](src/water.js) |
-| Plants | Instanced trees, palms and leaves in 36 m cells, with cheaper versions far away. | [`src/plants.js`](src/plants.js) |
-| Resort | Concrete, timber, stone and glass boxes, merged by material. | [`src/resort.js`](src/resort.js) |
-| Dive | A ballistic arc and 1,500 drops, each launched once and then left to gravity. | [`src/dive.js`](src/dive.js) |
-| Hotel | Villa picker, map, activities and the date form. | [`src/hotel.js`](src/hotel.js) |
-| Stage | Shadows, bloom, streaks while moving, the outside camera, and automatic resolution on slower machines. | [`src/stage.js`](src/stage.js) |
+| App | Page order and the state shared between sections: chosen villa, menu, drone view. | [`src/App.jsx`](src/App.jsx) |
+| Components | One file for each section of the page. | [`src/components`](src/components) |
+| Content | Villas, rates, dining, treatments, activities and tour captions as plain data. | [`src/data`](src/data) |
+| Bridge | Starts the scene from an effect, turns scroll into frames, and cleans up on unmount. | [`src/scene/tour.js`](src/scene/tour.js) |
+| Flight plan | Camera keys, the speed ramp, the clock, lens width and the dive's own clock. All are functions of the scroll position. | [`src/scene/take.js`](src/scene/take.js) |
+| Light | One table of colours by hour, and one sky function shared by the dome, the sea and the pools. | [`src/scene/light.js`](src/scene/light.js) |
+| Land and map | One height function read by the mesh, the trees, the shoreline and the map of the villas. | [`src/scene/land.js`](src/scene/land.js), [`map.js`](src/scene/map.js) |
+| Water | Fresnel reflection of the sky, depth colour, foam, refracted pool tiles, and the ripple from the dive. | [`src/scene/water.js`](src/scene/water.js) |
+| Plants | Instanced trees, palms and leaves in 36 m cells, with cheaper versions far away. | [`src/scene/plants.js`](src/scene/plants.js) |
+| Resort | Concrete, timber, stone and glass boxes, merged by material. | [`src/scene/resort.js`](src/scene/resort.js) |
+| Dive | A ballistic arc and 1,500 drops, each launched once and then left to gravity. | [`src/scene/dive.js`](src/scene/dive.js) |
+| Stage | Shadows, bloom, streaks while moving, the outside camera, and automatic resolution on slower machines. | [`src/scene/stage.js`](src/scene/stage.js) |
 
 The resort, camera, light and dive never remember the previous frame, so scrolling up plays the whole day backwards. Only waves, wind and boats run on their own clock.
 
